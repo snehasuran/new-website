@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>gene database</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+}
+
+/* Header */
+header {
+  background: #16335c;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Navigation bar */
+nav {
+  background: #0d1f3c;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Links inside nav */
+nav a {
+  color: #aac8ff;
+  margin: 0 10px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Hover effect on nav links */
+nav a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Marquee (not modern, but you listed it) */
+marquee {
+  background: #16335c;
+  color: #aac8ff;
+  padding: 5px;
+  font-size: 12px;
+}
+
+/* Container (this is a CLASS) */
+.container {
+  padding: 20px;
+}
+
+/* Input fields */
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  margin: 5px;
+}
+
+/* Buttons */
+button {
+  padding: 8px 15px;
+  background: #007BFF;
+  color: white;
+  border: none;
+}
+
+/* Button hover */
+button:hover {
+  background: #0056b3;
+}
+
+/* Result box (CLASS) */
+.result {
+  margin-top: 15px;
+  padding: 10px;
+  background: #e6f2ff;
+  color:green;
+}
+</style>
+<body>
+<header>
+<h2>explore info of genes</h2>
+</header>
+<marquee>explore genes</marquee>
+<nav>
+<a href="#" onclick="showHome()">Home</a>
+<a href="#" onclick="showAbout()">About</a>
+<a href="#" onclick="showSerch()">Serch</a>
+</nav>
+<div class="container" id="content">
+<h3>Welcome to gene database</h3>
+</div>
+<script>
+//home
+function showHome(){
+document.getElementById("content").innerHTML =
+"<h2>welcome to gene database</h2>";
+}
+//about
+function showAbout(){
+document.getElementById("content").innerHTML=
+"<h2>about genes</h2><p>genes are the  the basic physical and functional units of heredity, composed of specific sequences of DNA that act as instruction manuals for building proteins</p>";
+}
+function showSerch(){
+document.getElementById("content").innerHTML = `
+<h2>Search Gene</h2>
+<input type='text' id='serchbox' placeholder='enter gene'>
+<br><br>
+<button onclick='serchGene()'>Search</button>
+<div id='result' class='result'></div>
+`;
+}
+//serch function
+function serchGene(){
+let input=document.getElementById("serchbox").value.toLowerCase();
+let result=document.getElementById("result");
+
+if (input=="tp53"){
+result.innerHTML = "Tumor suppressor gene (guardian of genome)";
+}
+else if (input=="brca1"){
+result.innerHTML = "DNA repair gene";
+}
+else if (input=="egfr"){
+result.innerHTML = "Often mutated in drug-resistant cancers, this gene governs cell growth.";
+}
+
+else{
+result.innerHTML = "Gene not found";
+}
+}</script>
+</body>
+</html>
+
